@@ -19,15 +19,18 @@ Le projet consiste à comparer les complexités et performances applicatives de 
 
 # Grille d’évaluation – Projet Complexité Algorithmique
 
-| Critères                                                                         | Non fait (0 pt) | Fait (1) | Bien fait (2) | Bien fait sans IA (3) |
+| Critères                                                                         | Non fait (0 pt) | Fait (1) | Bien fait (1.5) | Bien fait sans IA (2) |
 | -------------------------------------------------------------------------------- | --------------- | -------- | ------------- | --------------------- |
-| Explications de la notion de complexité algorithmique                            | [x]             | [ ]      | [ ]           | [ ]                   |
-| Explications de la notion de meilleur / pire / moyen cas                         | [x]             | [ ]      | [ ]           | [ ]                   |
-| Mesure des performances applicatives pratiques                                   | [x]             | [ ]      | [ ]           | [ ]                   |
-| Lien entre la complexité théorique et les performances pratiques                 | [x]             | [ ]      | [ ]           | [ ]                   |
-| Visualisation des performances applicatives                                      | [x]             | [ ]      | [ ]           | [ ]                   |
-| Nombre de tris (3 en C sans IA, 5 dans 3 langages avec IA)                       | [x]             | [ ]      | [ ]           | [ ]                   |
-| Présentation (1 seul graphe, 1 seule explication)                                | [x]             | [ ]      | [ ]           | [ ]                   |
+| Explications de la notion de complexité algorithmique                            |  x              |          |               |                       |
+| Explications de la notion de meilleur / pire / moyen cas                         |  x              |          |               |                       |
+| Mesure des performances applicatives pratiques                                   |  x              |          |               |                       |
+| Lien entre la complexité théorique et les performances pratiques                 |  x              |          |               |                       |
+| Visualisation des performances applicatives                                      |  x              |          |               |                       |
+| Nombre de tris (3 en C sans IA, 5 + natif dans 3 langages avec IA)               |  x              |          |               |                       |
+| Hypothèse (difficulté)                                                           |  x              |          |               |                       |
+| Hypothèse (traitement)                                                           |  x              |          |               |                       |
+| Identification des limites et conclusion générale                                |  x              |          |               |                       |
+| Présentation (1 seul graphe, 1 seule explication)                                |  x              |          |               |                       |
 
 NB : sans IA = sans IA du tout, même juste pour discuter ou débuguer ou améliorer le texte. Une connexion à IA -> version IA.
 
