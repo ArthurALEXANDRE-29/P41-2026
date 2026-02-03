@@ -3,25 +3,10 @@
 #include <stdlib.h>
 #include <time.h>
 
-
-
-
-
-// Creation de tableau
-int* creer_tableau_rand(size_t n){
-    int* tab = malloc(n * sizeof(int));
-    if (tab == NULL) return NULL;
-    for(size_t i = 0; i < n; i++){
-        tab[i] = rand() % 100; // valeurs entre 0 et 99
-    }
-    return tab;
-}
-
-// longueur tab
-size_t longueur(int tab){
-    return sizeof(tab) / sizeof(tab[0]);
-}
-
+// Complexité algo = O(n);
+// Meilleur cas: O(1)
+// Pire cas: O(n)
+// Cas moyen: O(n)
 // Recherche naïve
 bool recherche(tab, v){
   size_t n = longueur(tab);
@@ -33,21 +18,29 @@ bool recherche(tab, v){
   return res;
 }
 
-
+// Pour l'algorithme de recherche rapide
+// Complexité: 
+// Meilleur cas: O(1)
+// Pire cas: O(n)
+// Cas moyen: O(n)
+// nb_cas_tot = m**n
+// nb_cas_meilleur = m**(n-1)
+// nb_cas_pire = (m-1)**n
 
 // recherche rapide
 bool recherche_rapide(int tab, int v){
     size_t n = longueur(tab);
-    bool res = false;
     for(size_t i = 0; i < n; i++):
-        if (tab[i] == v: res = true){
-            res = true;
-            return res;
+        if (tab[i] == v){
+            return true;
         }
-    return res;
+    return false;
 }
 
-
+// Complexité algo = log(2)(n);
+// Meilleur cas: O(1)
+// Pire cas: O(log(n))
+// Cas moyen: O(log(n))
 // recherche dochotomique
 bool recherche_dichotomique(int tab, int v){
     size_t n = longueur(tab);
