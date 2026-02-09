@@ -14,9 +14,10 @@ def time_command(command):
 # Main 
 def main():
     print(",".join(["xp","n","m","algo","time","memory"]))
-    for m in [2,1000,10000,100000,1000000,10000000]:
+    for m in [2,10000,10000000]:
         for n in [100000]:
-            for xp in range(4):
+            for xp in range(20):
+                n = random.randint(100, 100000)
                 for algo in ["Naive", "Rapide", "Generation"]:
                     output = time_command("python3 recherche.py {0} {1} {2}".format(algo, n, m))
                     print(",".join([str(s) for s in [xp,n,m,algo]+output]), flush=True)
