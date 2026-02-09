@@ -24,17 +24,19 @@ size_t longueur(int tab){
 // Pire cas: O(n^2)
 // Cas moyen: O(n^2)
 // tri par insertion
-tri_insertion(T)
-    pour i = 1 à longueur(T) - 1 faire
-        clé = T[i]
-        j = i - 1
-
-        tant que j >= 0 et T[j] > clé faire
-            T[j + 1] = T[j]
-            j = j - 1
-
-        T[j + 1] = clé
-
+void tri_insertion(int* T, size_t n) {
+    for (size_t i = 1; i < n; i++) {
+        int cle = T[i];
+        int j = (int)i - 1;
+        
+        while (j >= 0 && T[j] > cle) {
+            T[j + 1] = T[j];
+            j = j - 1;
+        }
+        
+        T[j + 1] = cle;
+    }
+}
 
 // Complexité algo = O(n log(n));
 // Meilleur cas: O(n log(n))
