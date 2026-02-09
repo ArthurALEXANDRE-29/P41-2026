@@ -24,17 +24,18 @@ size_t longueur(int tab){
 // Pire cas: O(n^2)
 // Cas moyen: O(n^2)
 // tri par insertion
-void tri_insertion(int* T, size_t n) {
-    for (size_t i = 1; i < n; i++) {
-        int cle = T[i];
-        int j = (int)i - 1;
-        
+void tri_insertion(int* T){
+    for(size_t i = 1; i <= longueur(T) - 1; i++){ 
+        size_t cle = T[i];
+        j = i - 1;
+
+
         while (j >= 0 && T[j] > cle) {
-            T[j + 1] = T[j];
-            j = j - 1;
+            T[j + 1] = T[j]
+            j = j - 1
+
+        T[j + 1] = cle
         }
-        
-        T[j + 1] = cle;
     }
 }
 
@@ -44,10 +45,13 @@ void tri_insertion(int* T, size_t n) {
 // Cas moyen: O(n log(n))
 // tri fusion
 tri_fusion(T)
-    si longueur(T) <= 1 alors
-        retourner T
+    if (length(T) <= 1){
+        return T;
+    }
 
     milieu = partie entière de longueur(T) / 2
+    size_t mid = length(T) / 2;
+    size_t left = 
     gauche = sous_tableau(T, 0, milieu - 1)
     droite = sous_tableau(T, milieu, longueur(T) - 1)
 
