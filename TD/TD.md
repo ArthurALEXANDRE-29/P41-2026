@@ -143,7 +143,9 @@ tri_fusion(T)
     droite = tri_fusion(droite)
 
     retourner fusion(gauche, droite)
+```
 
+```
 fusion(gauche, droite)
     résultat = tableau vide
     i = 0
@@ -177,7 +179,9 @@ tri_rapide(T, début, fin)
         pivot_index = partition(T, début, fin)
         tri_rapide(T, début, pivot_index - 1)
         tri_rapide(T, pivot_index + 1, fin)
+```
 
+```
 partition(T, début, fin)
     pivot = T[fin]
     i = début - 1
