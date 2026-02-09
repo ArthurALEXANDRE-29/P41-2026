@@ -1,0 +1,31 @@
+---
+title: "Recherche"
+output: github_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+theme_set(theme_minimal())
+```
+
+## Chargement des données 
+
+```{r}
+mesures <- read.csv("mesures.csv")
+```
+
+## Analyse en n
+
+```{r}
+mesures %>%
+  ggplot(aes(x=n,y=time,color=algo, group=algo)) + geom_point() + geom_smooth(method="lm") + facet_wrap(.~m, scales="free_y") 
+```
+
+## Analyse en m
+
+```{r}
+mesures_m <- read.csv("mesures_m.csv")
+mesures_m %>%
+  ggplot(aes(x=m,y=time,color=algo, group=algo)) + geom_point() + geom_smooth() + facet_wrap(.~n, scales="free_y") + scale_x_log10()
+```
