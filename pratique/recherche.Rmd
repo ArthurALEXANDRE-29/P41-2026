@@ -1,0 +1,22 @@
+---
+title: "Recherche"
+output: github_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+```
+
+## Chargement des données 
+
+```{r}
+mesures <- read.csv("mesures.csv")
+```
+
+## Analyse
+
+```{r}
+mesures %>%
+  ggplot(aes(x=m,y=time,color=algo, group=algo)) + geom_point() + geom_smooth() + facet_wrap(.~n, scales="free_y") + scale_x_log10()
+```
