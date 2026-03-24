@@ -37,7 +37,11 @@ HYPO_DIR     = hypothesis
 
 # --- Fichiers ---
 RESULTS_CSV  = $(RESULTS_DIR)/results.csv
-C_BIN        = $(C_DIR)/sort_benchmark
+ifeq ($(OS),Windows_NT)
+    C_BIN    = $(C_DIR)/sort_benchmark.exe
+else
+    C_BIN    = $(C_DIR)/sort_benchmark
+endif
 
 # =============================================================================
 # Cibles principales
@@ -108,11 +112,7 @@ generate:
 run: compile generate
 	@echo "[RUN] Exécution des benchmarks..."
 	@mkdir -p $(RESULTS_DIR)
-<<<<<<< HEAD
 	@echo "langage,algo,n,temps_ns,memoire_kb" > $(RESULTS_CSV)
-=======
-	@echo "m,algo,n,time,memoire" > $(RESULTS_CSV)
->>>>>>> 2ada17b4c4cd0ac3b11d7890f9aa17e70c6f69df
 	@for rep in $$(seq 1 $(REPEATS)); do \
 		echo "--- Répétition $$rep/$(REPEATS) ---"; \
 		for size in $(SIZES); do \

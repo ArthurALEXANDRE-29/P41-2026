@@ -53,9 +53,10 @@ def quick_sort(arr):
             else:
                 i += 1
 
-        # Empiler le plus grand sous-tableau en premier (limite la profondeur de pile)
-        left_size = lt - 1 - lo
-        right_size = hi - gt - 1
+        # Empiler le plus grand en premier, traiter le petit en premier (LIFO)
+        # Cela limite la profondeur max de la pile a O(log n)
+        left_size = lt - lo
+        right_size = hi - gt
         if left_size > right_size:
             stack.append((lo, lt - 1))
             stack.append((gt + 1, hi))
