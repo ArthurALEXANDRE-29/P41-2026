@@ -2,7 +2,14 @@ import java.util.Arrays;
 
 public class Sorts {
 
+    private static void swap(int[] arr, int i, int j) {
+        int tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+    }
+
     // ======================== TRI PAR INSERTION ========================
+
     public static void insertionSort(int[] arr) {
         for (int i = 1; i < arr.length; i++) {
             int key = arr[i];
@@ -15,47 +22,70 @@ public class Sorts {
         }
     }
 
-    // ======================== TRI RAPIDE ========================
+    // ======================== TRI RAPIDE (3 voies) ========================
+
+    /*
+     * Partitionnement Dutch National Flag (3 voies) + mediane de trois.
+     * Iteratif avec pile pour eviter les stack overflow sur grands tableaux.
+     */
     public static void quickSort(int[] arr) {
         if (arr.length <= 1) return;
-        quickSortRec(arr, 0, arr.length - 1);
-    }
 
-    private static void quickSortRec(int[] arr, int lo, int hi) {
-        if (lo >= hi) return;
+        int[] stack = new int[128];
+        int sp = 0;
+        stack[sp++] = 0;
+        stack[sp++] = arr.length - 1;
 
-        int pivotIdx = medianOfThree(arr, lo, hi);
-        swap(arr, pivotIdx, hi);
-        int pivot = arr[hi];
+        while (sp > 0) {
+            int hi = stack[--sp];
+            int lo = stack[--sp];
+            if (lo >= hi) continue;
 
-        int i = lo;
-        for (int j = lo; j < hi; j++) {
-            if (arr[j] <= pivot) {
-                swap(arr, i, j);
-                i++;
+            // Mediane de trois
+            int mid = lo + (hi - lo) / 2;
+            if (arr[lo] > arr[mid]) swap(arr, lo, mid);
+            if (arr[lo] > arr[hi])  swap(arr, lo, hi);
+            if (arr[mid] > arr[hi]) swap(arr, mid, hi);
+            int pivot = arr[mid];
+
+            // Partitionnement 3 voies
+            // [lo..lt-1] < pivot, [lt..gt] == pivot, [gt+1..hi] > pivot
+            int lt = lo;
+            int gt = hi;
+            int i = lo;
+            while (i <= gt) {
+                if (arr[i] < pivot) {
+                    swap(arr, lt, i);
+                    lt++;
+                    i++;
+                } else if (arr[i] > pivot) {
+                    swap(arr, gt, i);
+                    gt--;
+                } else {
+                    i++;
+                }
+            }
+
+            // Agrandir la pile si necessaire
+            if (sp + 4 > stack.length) {
+                stack = Arrays.copyOf(stack, stack.length * 2);
+            }
+
+            // Empiler le plus grand sous-tableau en premier
+            int leftSize = lt - lo;
+            int rightSize = hi - gt;
+            if (leftSize > rightSize) {
+                if (lt - 1 > lo) { stack[sp++] = lo; stack[sp++] = lt - 1; }
+                if (gt + 1 < hi) { stack[sp++] = gt + 1; stack[sp++] = hi; }
+            } else {
+                if (gt + 1 < hi) { stack[sp++] = gt + 1; stack[sp++] = hi; }
+                if (lt - 1 > lo) { stack[sp++] = lo; stack[sp++] = lt - 1; }
             }
         }
-        swap(arr, i, hi);
-
-        if (i - 1 > lo) quickSortRec(arr, lo, i - 1);
-        if (i + 1 < hi) quickSortRec(arr, i + 1, hi);
-    }
-
-    private static int medianOfThree(int[] arr, int lo, int hi) {
-        int mid = lo + (hi - lo) / 2;
-        if (arr[lo] > arr[mid]) swap(arr, lo, mid);
-        if (arr[lo] > arr[hi]) swap(arr, lo, hi);
-        if (arr[mid] > arr[hi]) swap(arr, mid, hi);
-        return mid;
-    }
-
-    private static void swap(int[] arr, int i, int j) {
-        int tmp = arr[i];
-        arr[i] = arr[j];
-        arr[j] = tmp;
     }
 
     // ======================== TRI FUSION ========================
+
     public static void mergeSort(int[] arr) {
         if (arr.length <= 1) return;
         int[] temp = new int[arr.length];
@@ -67,6 +97,8 @@ public class Sorts {
         int mid = lo + (hi - lo) / 2;
         mergeSortRec(arr, temp, lo, mid);
         mergeSortRec(arr, temp, mid + 1, hi);
+        // Skip fusion si deja trie
+        if (arr[mid] <= arr[mid + 1]) return;
         merge(arr, temp, lo, mid, hi);
     }
 
@@ -85,21 +117,24 @@ public class Sorts {
             arr[k++] = temp[j++];
     }
 
-    // ======================== TRI À BULLES ========================
+    // ======================== TRI A BULLES ========================
+
     public static void bubbleSort(int[] arr) {
-        for (int i = 0; i < arr.length - 1; i++) {
-            boolean swapped = false;
-            for (int j = 0; j < arr.length - 1 - i; j++) {
+        int n = arr.length;
+        while (n > 1) {
+            int lastSwap = 0;
+            for (int j = 0; j < n - 1; j++) {
                 if (arr[j] > arr[j + 1]) {
                     swap(arr, j, j + 1);
-                    swapped = true;
+                    lastSwap = j + 1;
                 }
             }
-            if (!swapped) break;
+            n = lastSwap;
         }
     }
 
-    // ======================== TRI PAR SÉLECTION ========================
+    // ======================== TRI PAR SELECTION ========================
+
     public static void selectionSort(int[] arr) {
         for (int i = 0; i < arr.length - 1; i++) {
             int minIdx = i;
@@ -113,6 +148,7 @@ public class Sorts {
     }
 
     // ======================== TRI NATIF ========================
+
     public static void nativeSort(int[] arr) {
         Arrays.sort(arr);
     }

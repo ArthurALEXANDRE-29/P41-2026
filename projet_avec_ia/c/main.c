@@ -2,7 +2,12 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#ifdef _WIN32
+#include <windows.h>
+#include <psapi.h>
+#else
 #include <sys/resource.h>
+#endif
 #include "sorts.h"
 
 typedef void (*sort_func_t)(int *, size_t);
@@ -78,24 +83,34 @@ int main(int argc, char *argv[]) {
     size_t n;
     int *arr = read_data(data_file, &n);
 
-    /* Mesure mémoire avant */
-    struct rusage usage_before;
-    getrusage(RUSAGE_SELF, &usage_before);
-
     /* Mesure du temps */
-    struct timespec start, end;
-    clock_gettime(CLOCK_MONOTONIC, &start);
+#ifdef _WIN32
+    LARGE_INTEGER freq, t_start, t_end;
+    QueryPerformanceFrequency(&freq);
+    QueryPerformanceCounter(&t_start);
+#else
+    struct timespec t_start, t_end;
+    clock_gettime(CLOCK_MONOTONIC, &t_start);
+#endif
 
     sort_fn(arr, n);
 
-    clock_gettime(CLOCK_MONOTONIC, &end);
+#ifdef _WIN32
+    QueryPerformanceCounter(&t_end);
+    long long time_ns = (t_end.QuadPart - t_start.QuadPart) * 1000000000LL / freq.QuadPart;
 
-    /* Mesure mémoire après */
-    struct rusage usage_after;
-    getrusage(RUSAGE_SELF, &usage_after);
+    PROCESS_MEMORY_COUNTERS pmc;
+    GetProcessMemoryInfo(GetCurrentProcess(), &pmc, sizeof(pmc));
+    long long memory_kb = (long long)pmc.PeakWorkingSetSize / 1024;
+#else
+    clock_gettime(CLOCK_MONOTONIC, &t_end);
+    long long time_ns = (long long)(t_end.tv_sec - t_start.tv_sec) * 1000000000LL
+                      + (t_end.tv_nsec - t_start.tv_nsec);
 
-    long time_ns = (end.tv_sec - start.tv_sec) * 1000000000L + (end.tv_nsec - start.tv_nsec);
-    long memory_kb = usage_after.ru_maxrss; /* en Ko sur Linux, octets sur macOS */
+    struct rusage usage;
+    getrusage(RUSAGE_SELF, &usage);
+    long long memory_kb = usage.ru_maxrss;
+#endif
 
     /* Vérification que le tableau est trié */
     int sorted = 1;
@@ -113,7 +128,7 @@ int main(int argc, char *argv[]) {
     }
 
     /* Sortie CSV: langage,tri,taille,temps_ns,memoire_kb */
-    printf("C,%s,%zu,%ld,%ld\n", sort_name, n, time_ns, memory_kb);
+    printf("C,%s,%zu,%lld,%lld\n", sort_name, n, time_ns, memory_kb);
 
     free(arr);
     return 0;

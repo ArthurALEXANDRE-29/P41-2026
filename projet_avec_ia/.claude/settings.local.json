@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(where gcc:*)",
+      "Bash(gcc --version)",
+      "Bash(gcc -Wall -Wextra -O0 -std=c11 -o sort_benchmark.exe main.c sorts.c -lpsapi)",
+      "Bash(./c/sort_benchmark.exe data/random_10000.txt quick)"
+    ]
+  }
+}

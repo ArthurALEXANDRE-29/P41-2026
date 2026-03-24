@@ -1,5 +1,5 @@
 """
-Implémentation des algorithmes de tri en Python.
+Algorithmes de tri en Python.
 """
 
 
@@ -16,44 +16,58 @@ def insertion_sort(arr):
 
 
 def quick_sort(arr):
-    """Tri rapide avec pivot = médiane de trois."""
+    """Tri rapide iteratif — partitionnement 3 voies (Dutch National Flag)."""
     if len(arr) <= 1:
         return arr
-    _quicksort_rec(arr, 0, len(arr) - 1)
+
+    stack = [(0, len(arr) - 1)]
+
+    while stack:
+        lo, hi = stack.pop()
+        if lo >= hi:
+            continue
+
+        # Mediane de trois pour le pivot
+        mid = lo + (hi - lo) // 2
+        if arr[lo] > arr[mid]:
+            arr[lo], arr[mid] = arr[mid], arr[lo]
+        if arr[lo] > arr[hi]:
+            arr[lo], arr[hi] = arr[hi], arr[lo]
+        if arr[mid] > arr[hi]:
+            arr[mid], arr[hi] = arr[hi], arr[mid]
+        pivot = arr[mid]
+
+        # Partitionnement 3 voies (Dutch National Flag)
+        # [lo..lt-1] < pivot, [lt..gt] == pivot, [gt+1..hi] > pivot
+        lt = lo
+        gt = hi
+        i = lo
+        while i <= gt:
+            if arr[i] < pivot:
+                arr[lt], arr[i] = arr[i], arr[lt]
+                lt += 1
+                i += 1
+            elif arr[i] > pivot:
+                arr[gt], arr[i] = arr[i], arr[gt]
+                gt -= 1
+            else:
+                i += 1
+
+        # Empiler le plus grand sous-tableau en premier (limite la profondeur de pile)
+        left_size = lt - 1 - lo
+        right_size = hi - gt - 1
+        if left_size > right_size:
+            stack.append((lo, lt - 1))
+            stack.append((gt + 1, hi))
+        else:
+            stack.append((gt + 1, hi))
+            stack.append((lo, lt - 1))
+
     return arr
 
 
-def _quicksort_rec(arr, lo, hi):
-    if lo >= hi:
-        return
-
-    # Médiane de trois
-    mid = lo + (hi - lo) // 2
-    if arr[lo] > arr[mid]:
-        arr[lo], arr[mid] = arr[mid], arr[lo]
-    if arr[lo] > arr[hi]:
-        arr[lo], arr[hi] = arr[hi], arr[lo]
-    if arr[mid] > arr[hi]:
-        arr[mid], arr[hi] = arr[hi], arr[mid]
-
-    arr[mid], arr[hi] = arr[hi], arr[mid]
-    pivot = arr[hi]
-
-    i = lo
-    for j in range(lo, hi):
-        if arr[j] <= pivot:
-            arr[i], arr[j] = arr[j], arr[i]
-            i += 1
-    arr[i], arr[hi] = arr[hi], arr[i]
-
-    if i - 1 > lo:
-        _quicksort_rec(arr, lo, i - 1)
-    if i + 1 < hi:
-        _quicksort_rec(arr, i + 1, hi)
-
-
 def merge_sort(arr):
-    """Tri fusion."""
+    """Tri fusion avec skip si deja trie."""
     if len(arr) <= 1:
         return arr
     temp = [0] * len(arr)
@@ -67,6 +81,9 @@ def _mergesort_rec(arr, temp, lo, hi):
     mid = lo + (hi - lo) // 2
     _mergesort_rec(arr, temp, lo, mid)
     _mergesort_rec(arr, temp, mid + 1, hi)
+    # Skip fusion si deja trie
+    if arr[mid] <= arr[mid + 1]:
+        return
     _merge(arr, temp, lo, mid, hi)
 
 
@@ -92,21 +109,20 @@ def _merge(arr, temp, lo, mid, hi):
 
 
 def bubble_sort(arr):
-    """Tri à bulles avec optimisation (arrêt si aucun échange)."""
+    """Tri a bulles avec borne du dernier echange."""
     n = len(arr)
-    for i in range(n - 1):
-        swapped = False
-        for j in range(n - 1 - i):
+    while n > 1:
+        last_swap = 0
+        for j in range(n - 1):
             if arr[j] > arr[j + 1]:
                 arr[j], arr[j + 1] = arr[j + 1], arr[j]
-                swapped = True
-        if not swapped:
-            break
+                last_swap = j + 1
+        n = last_swap
     return arr
 
 
 def selection_sort(arr):
-    """Tri par sélection."""
+    """Tri par selection."""
     n = len(arr)
     for i in range(n - 1):
         min_idx = i

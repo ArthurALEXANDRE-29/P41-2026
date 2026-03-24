@@ -19,7 +19,7 @@ JAVAC      = javac
 SEED       = 42
 REPEATS    = 5
 
-SIZES      = 100 500 1000 5000 10000 50000 100000
+SIZES      = 100 1000 10000 100000 500000 1000000
 DATA_TYPES = random sorted reversed constant
 SORT_NAMES = insertion quick merge bubble selection native
 
@@ -111,7 +111,7 @@ generate:
 run: compile generate
 	@echo "[RUN] Exécution des benchmarks..."
 	@mkdir -p $(RESULTS_DIR)
-	@echo "langage,tri,taille,temps_ns,memoire_kb" > $(RESULTS_CSV)
+	@echo "langage,algo,n,temps_ns,memoire_kb" > $(RESULTS_CSV)
 	@for rep in $$(seq 1 $(REPEATS)); do \
 		echo "--- Répétition $$rep/$(REPEATS) ---"; \
 		for size in $(SIZES); do \
