@@ -3,11 +3,10 @@
 # Comparaison des complexités et performances de tris
 #
 # Usage:
-#   make all      → Tout compiler, générer les données, exécuter, produire les graphiques
+#   make all      → Tout compiler, générer les données, exécuter, tester l'hypothèse
 #   make generate → Générer les données uniquement
 #   make compile  → Compiler C et Java
-#   make run      → Exécuter tous les tris dans les 3 langages
-#   make graphs   → Produire les graphiques
+#   make run      → Exécuter tous les tris dans les 3 langages (génère results.csv)
 #   make hypothesis → Exécuter le test de l'hypothèse
 #   make clean    → Nettoyer tous les fichiers générés
 # =============================================================================
@@ -30,7 +29,6 @@ MAX_SLOW     = 10000
 # --- Répertoires ---
 DATA_DIR     = data
 RESULTS_DIR  = results
-GRAPHS_DIR   = graphs
 GEN_DIR      = generator
 C_DIR        = c
 JAVA_DIR     = java
@@ -45,14 +43,13 @@ C_BIN        = $(C_DIR)/sort_benchmark
 # Cibles principales
 # =============================================================================
 
-.PHONY: all generate compile run graphs hypothesis clean info
+.PHONY: all generate compile run hypothesis clean info
 
-all: compile generate run graphs hypothesis
+all: compile generate run hypothesis
 	@echo ""
 	@echo "============================================"
 	@echo " Projet terminé avec succès !"
-	@echo " Résultats : $(RESULTS_CSV)"
-	@echo " Graphiques : $(GRAPHS_DIR)/"
+	@echo " Résultats : $(RESULTS_CSV) (Prêts pour RStudio)"
 	@echo " Hypothèse : $(HYPO_DIR)/"
 	@echo "============================================"
 
@@ -111,7 +108,11 @@ generate:
 run: compile generate
 	@echo "[RUN] Exécution des benchmarks..."
 	@mkdir -p $(RESULTS_DIR)
+<<<<<<< HEAD
 	@echo "langage,algo,n,temps_ns,memoire_kb" > $(RESULTS_CSV)
+=======
+	@echo "m,algo,n,time,memoire" > $(RESULTS_CSV)
+>>>>>>> 2ada17b4c4cd0ac3b11d7890f9aa17e70c6f69df
 	@for rep in $$(seq 1 $(REPEATS)); do \
 		echo "--- Répétition $$rep/$(REPEATS) ---"; \
 		for size in $(SIZES); do \
@@ -140,16 +141,6 @@ run: compile generate
 	@echo "[OK] Résultats dans $(RESULTS_CSV)"
 
 # =============================================================================
-# Graphiques
-# =============================================================================
-
-graphs: $(RESULTS_CSV)
-	@echo "[GRAPHS] Génération des graphiques..."
-	@mkdir -p $(GRAPHS_DIR)
-	$(PYTHON) $(RESULTS_DIR)/generate_graphs.py $(RESULTS_CSV) $(GRAPHS_DIR)
-	@echo "[OK] Graphiques dans $(GRAPHS_DIR)/"
-
-# =============================================================================
 # Hypothèse
 # =============================================================================
 
@@ -167,7 +158,6 @@ clean:
 	$(MAKE) -C $(C_DIR) clean
 	$(MAKE) -C $(JAVA_DIR) clean
 	rm -rf $(DATA_DIR)
-	rm -rf $(GRAPHS_DIR)
 	rm -f $(RESULTS_CSV)
 	rm -f $(HYPO_DIR)/hypothesis_results.csv
 	rm -f $(HYPO_DIR)/hypothesis_graph.png
